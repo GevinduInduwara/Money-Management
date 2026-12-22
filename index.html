@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal Expenses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Meal Expenses</h1>
+    <label>Month <input type="month" id="month"></label>
+  </header>
+
+  <section>
+    <h2>Totals</h2>
+    <table>
+      <thead><tr><th>Friend</th><th class="num">Breakfast</th><th class="num">Lunch</th><th class="num">Total</th><th></th></tr></thead>
+      <tbody id="summary"></tbody>
+      <tfoot id="grand"></tfoot>
+    </table>
+    <p class="hint">Click a friend's name to change it. Clear the month to see all time. Click Paid to delete the expenses in that total.</p>
+  </section>
+
+  <section>
+    <h2>Add expense</h2>
+    <form id="form">
+      <label>Date <input type="date" id="date" required></label>
+      <label>Friend <select id="friend"></select></label>
+      <label>Meal <select id="meal"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option></select></label>
+      <label>Amount (Rs.) <input type="number" id="amount" min="0.01" step="0.01" inputmode="decimal" required></label>
+      <label>Note <input type="text" id="note" maxlength="80" placeholder="Optional"></label>
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <div id="lists"></div>
+</main>
+<template id="list-template">
+  <section>
+    <h2></h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Meal</th><th>Note</th><th class="num">Amount</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint">No expenses for this period yet.</p>
+  </section>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
